@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Tool Demo</title>
+    <link rel="stylesheet" href="./mcp-tool-demo.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>MCP Tool Demo</h1>
+      <p>
+        This standalone module simulates a minimal MCP server and lets you call
+        demo tools through a browser UI.
+      </p>
+      <p class="meta">
+        Server: <code id="serverName"></code> |
+        Protocol: <code>JSON-RPC 2.0</code>
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1) Select a Tool</h2>
+        <label for="toolSelect">Tool</label>
+        <select id="toolSelect" aria-label="Select tool"></select>
+        <p id="toolDescription" class="muted"></p>
+
+        <h3>Input Schema</h3>
+        <pre id="toolSchema" class="code-block"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>2) Provide Arguments</h2>
+        <label for="argsInput">arguments (JSON)</label>
+        <textarea
+          id="argsInput"
+          rows="10"
+          spellcheck="false"
+          aria-label="Tool arguments JSON"
+        ></textarea>
+
+        <div class="actions">
+          <button id="loadExampleBtn" type="button">Load Example</button>
+          <button id="callToolBtn" type="button">Call Tool</button>
+          <button id="clearLogBtn" type="button">Clear Log</button>
+        </div>
+
+        <p class="status">
+          Status:
+          <span id="callStatus">idle</span>
+        </p>
+      </section>
+
+      <section class="panel full-width">
+        <h2>3) MCP Messages</h2>
+
+        <div class="two-columns">
+          <div>
+            <h3>Request</h3>
+            <pre id="requestView" class="code-block"></pre>
+          </div>
+          <div>
+            <h3>Response</h3>
+            <pre id="responseView" class="code-block"></pre>
+          </div>
+        </div>
+
+        <h3>Event Log</h3>
+        <ol id="eventLog" class="event-log"></ol>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <a href="../index.html">Back to project homepage</a>
+    </footer>
+
+    <script type="module" src="./mcp-tool-demo.js"></script>
+  </body>
+</html>
